@@ -14,14 +14,41 @@ import Figure from '../../components/Figure.astro';
 {/* Flagship: product launch research. Same shape as the other page:
     what it does, the decision, what shipped, one number. */}
 
+## Advertising optimisation
+
+Situation: We are in need of increasing profit for our Amazon business consulting clients. There are: a few hundred keywords per client we know are profitable, a few hundreds unprofitable, a few thousands with statistically insignificant data and hundreds of thousands in our database as a whole.
+
+Task: per every product, find profitable keywords and competitor products to advertise. Fit under 0.10$ per product analyzed.
+
+Action: filter out irrelevant keywords and products by analyzing that keywords' search engine results and products' similar products and products we already advertise on,
+From them, further narrow candidates by using a classifier such as a LLM or structured decision model on relevance to owners' brand as a whole (allowing further cheap whole-portfolio classification)
+From them, further narrow candidates per product by using a classifier on whether a given product would fit into keyword or a improved/direct substitute for the competitor product. The output is the 
+
+Result: This proposal system paired with disabling unprofitable and scaling profitable placements has yielded 90k revenue at great cost of sale from June to late October.
+
+{/* Supporting items, two or three sentences each. Group them under a
+    heading only when they genuinely belong together. */}
+
+## Profit-increasing recommendation system
+
+Situation: We are in need of increasing profit for our Amazon business consulting clients. There are sales and detailed expenses data for tens to hundreds of products for the last year. There are uncapable (early 2026) LLMs that can't readily process a few megabytes of numeric data correctly, and there are 100+ tables in our database, with different levels of cleanliness.
+
+Task: Give weekly recommendations on optimization of inventory management, advertising and financial allocation. Fit into 1$ per weekly recommendation per business
+
+Action: Due to cost requirements and complexity of decisions, create a predefined set of recommendations given to the user with predefined SQL queries detecting anomalies. For every SQL result showing as anomaly, feed results and the SQL query into an agent and ask to enrich the recommendation given to end user by, if insufficient or questionable data, exploring adjacent SQL tables and join some data.
+
+Result: while agents couldn't find useful recommendations from bare "find recommendations on a given topic" prompt due to complexity of the database, the system successfully, regularly, and cost-efficiently proposed actions to take in the business, which: prevented stockouts, stopped unprofitable ad spend.
+
 ## Product launch research
 
-TODO.
+Situation: Amazon business owners are always trying to improve offers to the end user to stay ahead of competition. 
 
-## Document review
+Task: Given a portfolio tens to hundreds of products, find and rank adjacent products to Amazon business owner's portfolio improve or launch. Find exactly:
 
-TODO.
+- What are the best metrics and configurations of the recommended to launch product,
+- Sales the product will bring,
+- Product development cost,
+- Upfront marketing expense,
+- Upfront stock expense.
 
-## Insights and LLM platform
-
-TODO.
+Action: build a system for market analysis that uses sentiment analysis to find most pressing issues and most praised feedback on a product. Recommend products based on the feedback. Based on the sentiment analysis also forecast sales for the product; derive required marketing and upfront stock expense based on the forecast. Product development cost was estimated by web research performed by a LLM.
