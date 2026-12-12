@@ -7,9 +7,33 @@ order: 5
 kind: about
 ---
 
+import Timeline from '../../components/Timeline.astro';
+
+{/* TODO (Max): the opening paragraph is the lede and the only paragraph this
+    page needs before the timeline — who you are, and one line on what you want
+    next. Placeholder below is structure only. */}
+
+TODO: one paragraph, two sentences.
+
 ## Timeline
 
-TODO — dated entries, most recent first.
+{/* TODO (Max): the second RunAudit stint (the one-month redesign contract) is
+    missing because its window is not recorded anywhere. Add it as another
+    entry in `spans`. */}
+
+<Timeline
+  from="2021-09"
+  to="2027-02"
+  caption="Study and work, September 2021 to February 2027. Spans that overlap in time overlap on the axis."
+  spans={[
+    { label: 'B.Sc. Economics & Statistics', detail: 'Matej Bel University', start: '2021-09', end: '2024-05' },
+    { label: 'Software engineer intern', detail: 'Pantheon Tech', start: '2022-11', end: '2023-02' },
+    { label: 'M.Sc. Artificial Intelligence', detail: 'National College of Ireland', start: '2026-01', end: '2027-02' },
+    { label: 'AI engineer and product design', detail: 'RunAudit', start: '2026-01', end: '2026-04' },
+    { label: 'AI/ML engineer', detail: 'Nyle AI', start: '2026-04', end: '2026-10' },
+    { label: 'Client build', detail: 'Clinical-trial instrument licensing', start: '2026-11', end: '2026-11' },
+  ]}
+/>
 
 ## Education
 

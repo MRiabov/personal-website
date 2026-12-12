@@ -1,0 +1,107 @@
+---
+/**
+ * Dated spans drawn on one month-scale axis, so concurrent work and study
+ * read as concurrent instead of needing a clause in a paragraph.
+ *
+ * `from` and `to` are the axis bounds, `YYYY-MM`. Span dates are inclusive
+ * months. Rows are ordered by start date, longest first on a tie.
+ */
+interface Span {
+  label: string;
+  detail: string;
+  start: string;
+  end: string;
+}
+
+interface Props {
+  /** YYYY-MM, first month on the axis */
+  from: string;
+  /** YYYY-MM, last month on the axis, inclusive */
+  to: string;
+  spans: Span[];
+  caption?: string;
+}
+
+const { from, to, spans, caption } = Astro.props;
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function toMonths(value: string): number {
+  const [year, month] = value.split('-').map(Number);
+  if (!Number.isInteger(year) || !Number.isInteger(month)) {
+    throw new Error(`Timeline dates are YYYY-MM, got "${value}"`);
+  }
+  return year * 12 + month - 1;
+}
+
+function formatMonth(value: string): string {
+  const [year, month] = value.split('-').map(Number);
+  return `${MONTH_NAMES[month - 1]} ${year}`;
+}
+
+function formatRange(span: Span): string {
+  return span.start === span.end
+    ? formatMonth(span.start)
+    : `${formatMonth(span.start)} – ${formatMonth(span.end)}`;
+}
+
+const origin = toMonths(from);
+const total = toMonths(to) - origin + 1;
+
+const bars = spans
+  .toSorted((a, b) => toMonths(a.start) - toMonths(b.start) || toMonths(b.end) - toMonths(a.end))
+  .map((span) => {
+    const start = toMonths(span.start);
+    return {
+      ...span,
+      range: formatRange(span),
+      left: ((start - origin) / total) * 100,
+      width: ((toMonths(span.end) - start + 1) / total) * 100,
+    };
+  });
+
+const ticks = Array.from({ length: Number(to.slice(0, 4)) - Number(from.slice(0, 4)) }, (_, index) => {
+  const year = Number(from.slice(0, 4)) + index + 1;
+  return { year, left: ((year * 12 - origin) / total) * 100 };
+});
+---
+
+<figure class="timeline">
+  <div class="timeline-plot" aria-hidden="true">
+    {ticks.map((tick) => <span style={`left: ${tick.left.toFixed(2)}%`}></span>)}
+  </div>
+  <div class="timeline-grid">
+    {
+      bars.map((bar) => (
+        <Fragment>
+          <p class="timeline-label">
+            <span class="timeline-role">{bar.label}</span>
+            <span class="timeline-meta">{`${bar.detail} · ${bar.range}`}</span>
+          </p>
+          <span
+            class="timeline-bar"
+            style={`--start: ${bar.left.toFixed(2)}%; --span: ${bar.width.toFixed(2)}%`}
+          />
+        </Fragment>
+      ))
+    }
+  </div>
+  <div class="timeline-axis" aria-hidden="true">
+    {
+      ticks.map((tick) => (
+        <Fragment>
+          <span class="timeline-tick" style={`left: ${tick.left.toFixed(2)}%`} />
+          <span
+            class="timeline-year"
+            style={`left: ${tick.left.toFixed(2)}%; transform: ${
+              tick.left < 8 ? 'none' : tick.left > 92 ? 'translateX(-100%)' : 'translateX(-50%)'
+            }`}
+          >
+            {tick.year}
+          </span>
+        </Fragment>
+      ))
+    }
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

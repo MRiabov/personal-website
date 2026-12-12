@@ -408,6 +408,102 @@ main {
   line-height: 1.5;
 }
 
+/* Timeline: spans of study and work on one date axis */
+
+.timeline {
+  --label-col: 18rem;
+  --col-gap: 1.5rem;
+  --axis-h: 1.15rem;
+  position: relative;
+  margin: 2rem 0 2.5rem;
+}
+
+.timeline-plot {
+  position: absolute;
+  top: 0;
+  bottom: var(--axis-h);
+  left: calc(var(--label-col) + var(--col-gap));
+  right: 0;
+  pointer-events: none;
+}
+
+.timeline-plot span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-soft);
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  row-gap: 0.9rem;
+}
+
+.timeline-label {
+  grid-column: 1;
+  margin: 0;
+}
+
+.timeline-role {
+  display: block;
+  color: var(--fg);
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.timeline-meta {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.timeline-bar {
+  grid-column: 2;
+  align-self: center;
+  width: var(--span);
+  min-width: 0.45rem;
+  height: 0.6rem;
+  margin-left: var(--start);
+  background: var(--line);
+}
+
+.timeline-axis {
+  position: relative;
+  height: var(--axis-h);
+  margin-left: calc(var(--label-col) + var(--col-gap));
+  border-top: 1px solid var(--line-soft);
+}
+
+.timeline-tick {
+  display: none;
+}
+
+.timeline-year {
+  position: absolute;
+  top: 0.4rem;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.timeline figcaption {
+  margin-top: 0.6rem;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
 /* Footer */
 
 .site-footer {
@@ -466,6 +562,55 @@ main {
 @media (max-width: 44rem) {
   .covers {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline {
+    --label-col: 0rem;
+    --col-gap: 0rem;
+  }
+
+  /* One column: each label sits above its own bar, on the same shared axis.
+     Full-height rules would run through the labels here, so the axis keeps
+     the year marks and the bars line up on that scale instead. */
+  .timeline-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .timeline-plot {
+    display: none;
+  }
+
+  .timeline-tick {
+    display: block;
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 0.45rem;
+    background: var(--line-soft);
+  }
+
+  .timeline-year {
+    top: 0.6rem;
+  }
+
+  .timeline-label {
+    grid-column: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-bar {
+    grid-column: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  .timeline-role {
+    font-size: 0.85rem;
+  }
+
+  .timeline-meta {
+    font-size: 0.55rem;
+    letter-spacing: 0.04em;
   }
 }
 
