@@ -3,14 +3,22 @@
  * Dated spans drawn on one month-scale axis, so concurrent work and study
  * read as concurrent instead of needing a clause in a paragraph.
  *
- * `from` and `to` are the axis bounds, `YYYY-MM`. Span dates are inclusive
- * months. Rows are ordered by start date, longest first on a tie.
+ * An entry owns one row and any number of periods, which is how a return to
+ * the same employer shows as one line with a break in it rather than as two
+ * unrelated rows.
+ *
+ * `from` and `to` are the axis bounds, `YYYY-MM`. Period dates are inclusive
+ * months. Rows are ordered by their earliest period.
  */
-interface Span {
-  label: string;
-  detail: string;
+interface Period {
   start: string;
   end: string;
+}
+
+interface Entry {
+  label: string;
+  detail: string;
+  periods: Period[];
 }
 
 interface Props {
@@ -18,47 +26,57 @@ interface Props {
   from: string;
   /** YYYY-MM, last month on the axis, inclusive */
   to: string;
-  spans: Span[];
+  entries: Entry[];
   caption?: string;
 }
 
-const { from, to, spans, caption } = Astro.props;
+const { from, to, entries, caption } = Astro.props;
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function toMonths(value: string): number {
+function parse(value: string): [number, number] {
   const [year, month] = value.split('-').map(Number);
   if (!Number.isInteger(year) || !Number.isInteger(month)) {
     throw new Error(`Timeline dates are YYYY-MM, got "${value}"`);
   }
+  return [year, month];
+}
+
+function toMonths(value: string): number {
+  const [year, month] = parse(value);
   return year * 12 + month - 1;
 }
 
-function formatMonth(value: string): string {
-  const [year, month] = value.split('-').map(Number);
-  return `${MONTH_NAMES[month - 1]} ${year}`;
-}
-
-function formatRange(span: Span): string {
-  return span.start === span.end
-    ? formatMonth(span.start)
-    : `${formatMonth(span.start)} – ${formatMonth(span.end)}`;
+function formatPeriod({ start, end }: Period): string {
+  const [startYear, startMonth] = parse(start);
+  const [endYear, endMonth] = parse(end);
+  if (start === end) return `${MONTH_NAMES[startMonth - 1]} ${startYear}`;
+  if (startYear === endYear) {
+    return `${MONTH_NAMES[startMonth - 1]}–${MONTH_NAMES[endMonth - 1]} ${startYear}`;
+  }
+  return `${MONTH_NAMES[startMonth - 1]} ${startYear} – ${MONTH_NAMES[endMonth - 1]} ${endYear}`;
 }
 
 const origin = toMonths(from);
 const total = toMonths(to) - origin + 1;
 
-const bars = spans
-  .toSorted((a, b) => toMonths(a.start) - toMonths(b.start) || toMonths(b.end) - toMonths(a.end))
-  .map((span) => {
-    const start = toMonths(span.start);
-    return {
-      ...span,
-      range: formatRange(span),
-      left: ((start - origin) / total) * 100,
-      width: ((toMonths(span.end) - start + 1) / total) * 100,
-    };
-  });
+const rows = entries
+  .map((entry) => ({
+    ...entry,
+    periods: entry.periods.toSorted((a, b) => toMonths(a.start) - toMonths(b.start)),
+  }))
+  .toSorted((a, b) => toMonths(a.periods[0].start) - toMonths(b.periods[0].start))
+  .map((entry) => ({
+    ...entry,
+    range: entry.periods.map(formatPeriod).join(', '),
+    bars: entry.periods.map((period) => {
+      const start = toMonths(period.start);
+      return {
+        left: ((start - origin) / total) * 100,
+        width: ((toMonths(period.end) - start + 1) / total) * 100,
+      };
+    }),
+  }));
 
 const ticks = Array.from({ length: Number(to.slice(0, 4)) - Number(from.slice(0, 4)) }, (_, index) => {
   const year = Number(from.slice(0, 4)) + index + 1;
@@ -72,16 +90,20 @@ const ticks = Array.from({ length: Number(to.slice(0, 4)) - Number(from.slice(0,
   </div>
   <div class="timeline-grid">
     {
-      bars.map((bar) => (
+      rows.map((row) => (
         <Fragment>
           <p class="timeline-label">
-            <span class="timeline-role">{bar.label}</span>
-            <span class="timeline-meta">{`${bar.detail} · ${bar.range}`}</span>
+            <span class="timeline-role">{row.label}</span>
+            <span class="timeline-meta">{`${row.detail} · ${row.range}`}</span>
           </p>
-          <span
-            class="timeline-bar"
-            style={`--start: ${bar.left.toFixed(2)}%; --span: ${bar.width.toFixed(2)}%`}
-          />
+          <span class="timeline-track">
+            {row.bars.map((bar) => (
+              <span
+                class="timeline-bar"
+                style={`--start: ${bar.left.toFixed(2)}%; --span: ${bar.width.toFixed(2)}%`}
+              />
+            ))}
+          </span>
         </Fragment>
       ))
     }

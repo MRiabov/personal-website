@@ -465,13 +465,20 @@ main {
   text-transform: uppercase;
 }
 
-.timeline-bar {
+.timeline-track {
+  position: relative;
   grid-column: 2;
   align-self: center;
+  height: 0.6rem;
+}
+
+.timeline-bar {
+  position: absolute;
+  top: 0;
+  left: var(--start);
   width: var(--span);
   min-width: 0.45rem;
-  height: 0.6rem;
-  margin-left: var(--start);
+  height: 100%;
   background: var(--line);
 }
 
@@ -599,7 +606,7 @@ main {
     margin-bottom: 0.5rem;
   }
 
-  .timeline-bar {
+  .timeline-track {
     grid-column: 1;
     margin-bottom: 1.25rem;
   }
