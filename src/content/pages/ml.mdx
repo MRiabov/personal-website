@@ -15,16 +15,26 @@ import Figure from '../../components/Figure.astro';
     Target 250-350 words: what it does and for whom, the decision that
     makes it interesting, what shipped, one number. */}
 
-## Advertising optimisation
+## Forecasting
 
-TODO.
+Situation: Amazon business owners (our consulting clients) frequently wanted to see forecasts on how their market will change in periods of weeks to months, in particular keyword search volume and change in sales competitor products. We have >100l products in our database and we needed to forecast all of them efficiently, daily. Another ML engineer was task with researching and implementing a PoC of a forecasting system and I was tasked with transferring it into production, which they completed, but the forecast took over 36 hours to process the whole database, not meeting performance requirements of serving the forecast daily.
 
-{/* Supporting items, two or three sentences each. Group them under a
-    heading only when they genuinely belong together. */}
+Task: transfer a forecasting system for >100k products and >100k keywords into production.
 
-## Forecasting and market intelligence
+Action: Use standard production practices for a ML deployment system:
 
-TODO.
+- Durability:
+  - Use a workflow orchestrator (hatchet.run, similar to Apache Airflow) to manage stateful workflows and persist workflow steps independently
+  - Do not store state on the worker machine to survive restarts or failures on the worker in order to 
+Performance:
+  - Optimize SQL queries:
+    - Process as much of forecast without leaving the database in order to not incur network limits,
+    - Reduce the quantity of requests and process in a single, or a list of similar, atomic queries, in order to reduce the network costs between the database and workers and make durability management simpler.
+  - Make numpy vectorized computation instead of iterating over thousands of tensors in a `for` loop.
+
+
+Result: 
+The forecast completes in 40 minutes instead of 36 hours. If a intermediate forecasting process fails, the system is not re-starting from the start of the forecast, but reuses partially processed steps. Along the way, I also increased forecasting correctness.
 
 ## Experimentation
 
