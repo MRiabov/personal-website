@@ -16,8 +16,14 @@ All prose lives in `src/content/pages/`:
 | `research.mdx` | `/research` |
 | `about.mdx` | `/about` |
 
-Frontmatter drives the page: `title`, `nav`, `eyebrow`, `lede`, `summary`,
-`order` (nav position and homepage card order), `cover`, `coverAlt` and `kind`.
+Frontmatter carries only what the layout needs: `title`, `nav`, `eyebrow`,
+`summary` (homepage card copy), `order` (nav position and card order), `kind`,
+and optionally `description`, `cover`, `coverAlt`, `avatar`, `avatarAlt` and
+`greeting`.
+
+Prose lives in one place. A page's opening line is simply its first paragraph;
+there is no separate lede field. `description` exists for the meta tag and is
+never rendered.
 
 Screenshots and charts go in `public/images/` and are placed with the `Figure`
 component:

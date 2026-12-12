@@ -16,7 +16,7 @@ const areas = (await getCollection('pages', ({ data }) => data.kind === 'area'))
 );
 ---
 
-<Page title={home.data.title} description={home.data.lede} path="/">
+<Page title={home.data.title} description={home.data.description} path="/">
   <section class="intro">
     <div class="intro-head">
       {
@@ -34,7 +34,6 @@ const areas = (await getCollection('pages', ({ data }) => data.kind === 'area'))
     </div>
 
     <div class="intro-copy">
-      <p>{home.data.lede}</p>
       <Content />
     </div>
 
@@ -53,7 +52,7 @@ const areas = (await getCollection('pages', ({ data }) => data.kind === 'area'))
             index={i + 1}
             label={entry.data.nav}
             title={entry.data.title}
-            summary={entry.data.summary ?? entry.data.lede}
+            summary={entry.data.summary ?? entry.data.title}
             cover={entry.data.cover}
             coverAlt={entry.data.coverAlt ?? entry.data.title}
           />

@@ -126,18 +126,6 @@ p {
   text-transform: uppercase;
 }
 
-.lede {
-  max-width: 30em;
-  margin: 1.5rem 0 0;
-  color: var(--fg);
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.7rem);
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
 .measure {
   max-width: var(--measure);
 }
@@ -345,10 +333,6 @@ main {
   max-width: 52rem;
 }
 
-.entry .lede {
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-}
-
 .prose {
   color: var(--fg-muted);
 }
@@ -358,6 +342,17 @@ main {
 .prose > ol,
 .prose > blockquote {
   max-width: var(--measure);
+}
+
+/* The opening paragraph of a page is the lede: larger serif, no separate
+   frontmatter field to keep in sync with the body. */
+.entry .prose > p:first-child {
+  margin-bottom: 1.6em;
+  color: var(--fg);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  font-style: italic;
+  line-height: 1.5;
 }
 
 .prose h2 {

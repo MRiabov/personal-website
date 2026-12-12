@@ -7,7 +7,7 @@ const pages = defineCollection({
     title: z.string().min(1),
     nav: z.string().min(1),
     eyebrow: z.string().min(1),
-    lede: z.string().min(1),
+    description: z.string().optional(),
     summary: z.string().optional(),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),

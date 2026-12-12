@@ -23,9 +23,12 @@ Prose is the product; almost no JavaScript ships to the browser.
 
 - Every page is an MDX entry in `src/content/pages/`, one per route. The schema
   is in `src/content.config.ts`.
-- Frontmatter fields: `title`, `nav`, `eyebrow`, `lede`, `summary` (homepage
-  card copy), `order` (nav and card position), `kind`, and optional `cover` /
-  `coverAlt`.
+- Frontmatter fields: `title`, `nav`, `eyebrow`, `summary` (homepage card
+  copy), `order` (nav and card position), `kind`, and optional `description`,
+  `cover`, `coverAlt`, `avatar`, `avatarAlt`, `greeting`.
+- There is no `lede` field. The first paragraph of a body is the lede and gets
+  the larger serif treatment; `description` is meta-only and never rendered.
+  Keep prose in the body rather than spreading it across frontmatter.
 - Page structure is headings inside the MDX file; the layout adds the eyebrow,
   h1, lede and footer. Do not hardcode page copy in `.astro` files.
 - Images live in `public/images/` and are placed with `Figure.astro`, always

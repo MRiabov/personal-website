@@ -19,11 +19,10 @@ const { page } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<Page title={page.data.title} description={page.data.lede} path={`/${page.id}`}>
+<Page title={page.data.title} description={page.data.description} path={`/${page.id}`}>
   <article class="entry">
     <p class="eyebrow">{page.data.eyebrow}</p>
     <h1>{page.data.title}</h1>
-    <p class="lede">{page.data.lede}</p>
     <div class="prose">
       <Content />
     </div>
