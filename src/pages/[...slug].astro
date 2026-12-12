@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => data.kind !== 'home');
+
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Page title={page.data.title} description={page.data.lede} path={`/${page.id}`}>
+  <article class="entry">
+    <p class="eyebrow">{page.data.eyebrow}</p>
+    <h1>{page.data.title}</h1>
+    <p class="lede">{page.data.lede}</p>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Page>

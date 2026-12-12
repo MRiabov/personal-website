@@ -1,0 +1,30 @@
+---
+interface Props {
+  href: string;
+  index: number;
+  label: string;
+  title: string;
+  summary: string;
+  cover?: string;
+  coverAlt: string;
+}
+
+const { href, index, label, title, summary, cover, coverAlt } = Astro.props;
+---
+
+<li class="cover">
+  <a href={href}>
+    {
+      cover && (
+        <span class="cover-media">
+          <img src={cover} alt={coverAlt} width="1600" height="900" loading="lazy" />
+        </span>
+      )
+    }
+    <span class="cover-body">
+      <span class="meta">{String(index).padStart(2, '0')} · {label}</span>
+      <span class="cover-title">{title}</span>
+      <span class="cover-summary">{summary}</span>
+    </span>
+  </a>
+</li>

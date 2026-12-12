@@ -1,0 +1,86 @@
+# AGENTS.md
+
+Instructions for agents working in this repository.
+
+## What this is
+
+A personal site for Maksym Riabov: four work areas, an about page, and a
+homepage that links to them. Astro, static output, no database, no API, no auth.
+Prose is the product; almost no JavaScript ships to the browser.
+
+## Stack and commands
+
+- Astro 5 with the MDX integration, pnpm, TypeScript strict.
+- `pnpm dev` for a local preview, `pnpm build` for `dist/`, `pnpm preview` to
+  serve the build.
+- `pnpm-workspace.yaml` carries `allowBuilds` for esbuild and sharp because pnpm
+  11 refuses postinstall scripts otherwise. Do not remove it.
+- Deployment target is undecided on purpose; the build is host-agnostic. Only
+  `site` in `astro.config.mjs` is host-specific, and it is unset until a domain
+  is chosen.
+
+## Content model
+
+- Every page is an MDX entry in `src/content/pages/`, one per route. The schema
+  is in `src/content.config.ts`.
+- Frontmatter fields: `title`, `nav`, `eyebrow`, `lede`, `summary` (homepage
+  card copy), `order` (nav and card position), `kind`, and optional `cover` /
+  `coverAlt`.
+- Page structure is headings inside the MDX file; the layout adds the eyebrow,
+  h1, lede and footer. Do not hardcode page copy in `.astro` files.
+- Images live in `public/images/` and are placed with `Figure.astro`, always
+  with a caption describing what the reader is looking at and why it matters.
+- `src/components/CoverCard.astro` renders the homepage grid from frontmatter;
+  replacing a cover is a frontmatter change plus a file in `public/images/`.
+
+## Writing rules
+
+- **The prose is Maksym's.** Do not write site copy, headlines, or case study
+  paragraphs unless explicitly asked for that text. Scaffolding, structure,
+  headings, and placeholders are fine.
+- Claims must be defensible and are governed by
+  `~/Work/resume/list-of-projects.md`, which is the source of truth for what is
+  measured, what is a ballpark, and what must not be said.
+- Never introduce these: the retired `$400K` / `$160K` advertising figures, the
+  `3x faster audits` claim, or `4x ROAS`. The client work is never "validated",
+  never described as mock fixtures, and never identifies the client.
+- One number per page at most, and only when it supports a sentence rather than
+  standing in for one. A metric that needs a paragraph of method to be honest
+  belongs in the paragraph, not in the headline.
+- Private company work is described by name and role, with no internal
+  architecture beyond what the public claim needs.
+- Dates: Nyle AI April-October 2026, RunAudit two stints (build, then a one
+  month redesign contract), freelance November 2026, MSc at NCI to February
+  2027. Avoid a "currently at" framing that a new engagement would falsify.
+
+## Design constraints
+
+- Tokens live at the top of `src/styles/global.css`. Warm dark surfaces,
+  `#e8a087` as the only accent, IBM Plex Sans at weight 300 for body, IBM Plex
+  Serif italic for the lede and quotes, IBM Plex Mono uppercase for labels.
+- Hairline rules and borders instead of cards, shadows or rounded corners. Two
+  accent uses on one screen is a bug.
+- No gradients, glows, emoji headings, scroll animations, or illustration that
+  is not a screenshot, chart, or deliberately engineered figure.
+- Do not add a UI framework or a component library for six static pages.
+
+## Workflow
+
+**All work happens on `main` in the primary checkout.** This repository is an
+explicit exception to the global worktree rule, the same way `~/Work/resume` is:
+it is a single-author site with no CI, no deployment gate and no concurrent
+work, so a branch plus a worktree costs more than it protects.
+
+- Commit directly on `main`, locally, after each self-contained step.
+- Still never push and never open a PR unless asked for in that conversation.
+- Commit as the bot identity so model-written work stays filterable:
+  `git -c user.name="agent" -c user.email="agent@local" commit ...`.
+- If a change is genuinely risky or experimental, ask before inventing a branch
+  convention; do not quietly reintroduce worktrees here.
+
+## Checks before committing
+
+    pnpm build
+
+Nothing else gates the site yet. If a change touches the layout, check the
+homepage and one area page at 1440px and 390px.

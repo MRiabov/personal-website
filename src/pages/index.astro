@@ -1,0 +1,64 @@
+---
+import Page from '../layouts/Page.astro';
+import CoverCard from '../components/CoverCard.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+
+const home = await getEntry('pages', 'home');
+if (!home) {
+  throw new Error('Missing home entry in src/content/pages/home.mdx');
+}
+
+const { Content } = await render(home);
+const greeting = home.data.greeting ?? `Hi, I'm ${home.data.title}.`;
+
+const areas = (await getCollection('pages', ({ data }) => data.kind === 'area')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Page title={home.data.title} description={home.data.lede} path="/">
+  <section class="intro">
+    <div class="intro-head">
+      {
+        home.data.avatar && (
+          <img
+            class="avatar"
+            src={home.data.avatar}
+            alt={home.data.avatarAlt ?? ''}
+            width="48"
+            height="48"
+          />
+        )
+      }
+      <h1 class="greeting">{greeting}</h1>
+    </div>
+
+    <div class="intro-copy">
+      <p>{home.data.lede}</p>
+      <Content />
+    </div>
+
+    <p class="intro-cta">
+      <a class="cta" href="mailto:maksymriabov2004@gmail.com">→ Email me</a>
+    </p>
+  </section>
+
+  <section class="block" aria-labelledby="work">
+    <p class="eyebrow" id="work">Selected work</p>
+    <ul class="covers">
+      {
+        areas.map((entry, i) => (
+          <CoverCard
+            href={`/${entry.id}`}
+            index={i + 1}
+            label={entry.data.nav}
+            title={entry.data.title}
+            summary={entry.data.summary ?? entry.data.lede}
+            cover={entry.data.cover}
+            coverAlt={entry.data.coverAlt ?? entry.data.title}
+          />
+        ))
+      }
+    </ul>
+  </section>
+</Page>
