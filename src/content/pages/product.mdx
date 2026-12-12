@@ -13,10 +13,35 @@ coverAlt: Placeholder cover for the product and design area
     managing three interns. What was the state before, what changed,
     what the user got. */}
 
-## Redesign and upgrade contract
+## Product development at Run Audit
 
-TODO.
+Situation: Run Audit has started as a document analysis tool helping security auditors - people who ensure corporations are compliant to security standards like NIST CSF 2.0 or ISO 27001 - complete their work faster; the auditor uploaded a set of documents and got a compliance analysis from it.
+This was relevant in 2023-2025, but as general-purpose LLMs advanced in Q2-Q3 2026, the technology has become obsolete, seeing user churn.
 
-## Nyle feature design
+Task: Upgrade the platform to speed up audits relative to a general-purpose LLM.
 
-TODO.
+Action: The product had to grow from a document analysis to:
+
+- Sending out effective emails, in particular chasing auditees for more documentation when required,
+- Moving from "AI-generated audit" to "AI-assisted audit with auditor in charge" 
+- Reviewing of auditor decisions by another auditor.
+
+- Processing of voice interviews,
+- Analysis of Google Cloud and AWS,
+- Reporting and presentation to the final auditee features.
+
+The product had to grow features. While the capabilities were stated, the question of "how to keep it convenient" was never addressed.
+
+Solution:
+Rework frontend of the application to grow from 6 to 18 screens, in particular:
+<!--note: I would probably write this as a set of navigatable to demo.runaudit.ai screenshots.-->
+- A navigation panel being able to hold 11 workflow items, with only minimal nesting. 
+- A panel overseeing document review progress,
+- A panel for cloud inspection,
+- A panel for transcription of voice interviews,
+- A panel for managing privileges of a given user.
+
+In addition, the UI was redesigned to be more 
+
+Result: 
+The application now has a significantly higher value than a general-purpose LLM (as of december 2026) as the LLM can not assist in workflows performed by multiple human experts.
