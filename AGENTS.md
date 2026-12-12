@@ -4,7 +4,7 @@ Instructions for agents working in this repository.
 
 ## What this is
 
-A personal site for Maksym Riabov: four work areas, an about page, and a
+A personal site for Max Riabov: four work areas, an about page, and a
 homepage that links to them. Astro, static output, no database, no API, no auth.
 Prose is the product; almost no JavaScript ships to the browser.
 
@@ -35,7 +35,7 @@ Prose is the product; almost no JavaScript ships to the browser.
 
 ## Writing rules
 
-- **The prose is Maksym's.** Do not write site copy, headlines, or case study
+- **The prose is Max's.** Do not write site copy, headlines, or case study
   paragraphs unless explicitly asked for that text. Scaffolding, structure,
   headings, and placeholders are fine.
 - Claims must be defensible and are governed by
