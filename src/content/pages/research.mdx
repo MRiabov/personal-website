@@ -9,14 +9,49 @@ cover: /images/cover-research.svg
 coverAlt: Placeholder cover for the research area
 ---
 
+import Figure from '../../components/Figure.astro';
+
 {/* Flagship. The only area where figures and a small results table carry
     the page, so plan one chart here even if it is hand-drawn from the
     published numbers. */}
 
 ## LongCAD-QA
 
-TODO.
+*Dec, 2026*
+
+LLMs have become notably strong in CAD reconstruction, with open, training-ready datasets focusing on reconstruction, engineering standard following and editing. However, beyond simple QA or reconstruction, little to no work focuses on long-horizon, multi-step tasks requiring logical and mathematical reasoning with a clear, unambiguous reward. We present a dataset synthesis method and a dataset that allows evaluating capabilities of LLMs in long-horizon, multi-step geometric reasoning, generated and validated through a CAD kernel as well as human experts. We show that frontier models are only 65–86% successful without tool assistance, as errors accumulate as the models solve the tasks, showing headroom in geometric reasoning. We release the dataset at https://huggingface.co/datasets/MRiabov/LongCAD-QA and the code at https://github.com/MRiabov/LongCAD-QA.
+
+*I am the only author of the paper.*
+
+<Figure
+  src="/images/longcad-qa-task-example.png"
+  alt="A CAD-QA task card on the left stating two numbered clues about the target edge, with the answer 12.57 mm; on the right, an isometric render of the plate with the target edge, the top face and the cylindrical face each marked."
+  caption="TODO — what the reader is looking at, and why it matters."
+/>
+
 
 ## EngineerBench
 
-TODO.
+*Apr, 2026*
+
+
+Current large language models excel at software
+engineering, textual and visual reasoning but have not yet success-
+fully solved mechanical engineering problems; this is in part due
+to a lack of training data and an inability to validate problems.
+We present EngineerBench, an agentic framework designed to
+bridge this gap. The system employs a dual-agent architecture: a
+Benchmark Generator that autonomously synthesizes a dataset of
+solutions for the engineering system to be trained on conditions,
+and an Engineer Agent that discovers manufacturable, cost-
+constrained solutions through iterative CAD drafting, simulation,
+and design-for-manufacturability verification. By integrating a
+high-fidelity simulation engine (Genesis/MuJoCo) with real-
+world manufacturing processes (CNC, injection molding, 3D
+printing) and cost and weight constraints, EngineerBench
+provides a rigorous platform for training and evaluating the
+next generation of vision-language models in mechanical design.
+We open-source our framework at https://github.com/MRiabov/
+EngineerBench.
+Index Terms—Mechanical Engineering AI, Physical AI,
+Physics-informed AI, Vision-Language Models
