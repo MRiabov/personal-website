@@ -10,6 +10,15 @@ coverLight: /images/cover-product-light.svg
 coverAlt: Wireframe of an interface with one block selected.
 ---
 
+import Figure from '../../components/Figure.astro';
+import FigurePair from '../../components/FigurePair.astro';
+import auditDashboard from '../../assets/images/product/audit-dashboard.png';
+import auditOverview from '../../assets/images/product/audit-overview.png';
+import auditDetails from '../../assets/images/product/audit-details.png';
+import auditorWorkbench from '../../assets/images/product/auditor-workbench.png';
+import cloudConfigurationReview from '../../assets/images/product/cloud-configuration-review.png';
+import followUp from '../../assets/images/product/follow-up.png';
+
 {/* Flagship: the one-month redesign and upgrade contract at RunAudit,
     managing three interns. What was the state before, what changed,
     what the user got. */}
@@ -26,7 +35,6 @@ Action: The product had to grow from a document analysis to:
 - Sending out effective emails, in particular chasing auditees for more documentation when required,
 - Moving from "AI-generated audit" to "AI-assisted audit with auditor in charge" 
 - Reviewing of auditor decisions by another auditor.
-
 - Processing of voice interviews,
 - Analysis of Google Cloud and AWS,
 - Reporting and presentation to the final auditee features.
@@ -46,3 +54,46 @@ In addition, the UI was redesigned to be more
 
 Result: 
 The application now has a significantly higher value than a general-purpose LLM (as of december 2026) as the LLM can not assist in workflows performed by multiple human experts.
+
+Design result:
+
+<Figure
+  src={auditDashboard}
+  alt="Main page: every audit in the firm as a card, each showing its stage and how far its control testing has got."
+  caption="Main page — every audit in the firm."
+/>
+
+<Figure
+  src={auditOverview}
+  alt="A single audit overview, split into planning, fieldwork and reporting, each a group of stage cards with a status."
+  caption="One audit, stage by stage."
+/>
+
+<FigurePair
+  items={[
+    {
+      src: auditDetails,
+      alt: 'Audit details form: company information, auditee contacts, and the preparers and reviewers assigned to the audit.',
+    },
+    {
+      src: auditorWorkbench,
+      alt: 'Auditor workbench: a control navigator on the left, the open work paper in the middle, and the evidence inspector on the right.',
+    },
+  ]}
+  caption="Audit details, and the workbench a control is signed off from."
+/>
+
+<FigurePair
+  items={[
+    {
+      src: cloudConfigurationReview,
+      alt: 'Cloud configuration review: criteria read against an AWS account, with one observation and its status per criterion.',
+    },
+    {
+      src: followUp,
+      alt: 'Follow-up: open work papers on the left, and the evidence requested from the auditee on the right.',
+    },
+  ]}
+  caption="Cloud configuration review, and following up on outstanding evidence."
+/>
+
