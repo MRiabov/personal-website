@@ -36,14 +36,19 @@
     <rect x="1328" y="300" width="78" height="420"/>
   </g>
 
-  <!-- uncertainty on a few, and on the highlighted one -->
+  <!-- uncertainty on every measurement, inked differently on the highlight -->
   <g stroke="#e9e6e2" stroke-width="2" stroke-linecap="square">
-    <path d="M415 446v48"/><path d="M397 446h36"/><path d="M397 494h36"/>
-    <path d="M823 431v48"/><path d="M805 431h36"/><path d="M805 479h36"/>
-    <path d="M1367 276v48"/><path d="M1349 276h36"/><path d="M1349 324h36"/>
+    <path d="M279 522v36"/><path d="M262 522h34"/><path d="M262 558h34"/>
+    <path d="M415 446v48"/><path d="M398 446h34"/><path d="M398 494h34"/>
+    <path d="M551 489v32"/><path d="M534 489h34"/><path d="M534 521h34"/>
+    <path d="M687 389v52"/><path d="M670 389h34"/><path d="M670 441h34"/>
+    <path d="M823 435v40"/><path d="M806 435h34"/><path d="M806 475h34"/>
+    <path d="M959 316v48"/><path d="M942 316h34"/><path d="M942 364h34"/>
+    <path d="M1095 347v36"/><path d="M1078 347h34"/><path d="M1078 383h34"/>
+    <path d="M1367 278v44"/><path d="M1350 278h34"/><path d="M1350 322h34"/>
   </g>
   <g stroke="#1b1a19" stroke-width="2" stroke-linecap="square">
-    <path d="M1231 221v48"/><path d="M1213 221h36"/><path d="M1213 269h36"/>
+    <path d="M1231 221v48"/><path d="M1214 221h34"/><path d="M1214 269h34"/>
   </g>
 
   <!-- ticks -->
