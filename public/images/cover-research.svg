@@ -47,8 +47,13 @@
     <path d="M1095 347v36"/><path d="M1078 347h34"/><path d="M1078 383h34"/>
     <path d="M1367 278v44"/><path d="M1350 278h34"/><path d="M1350 322h34"/>
   </g>
+  <!-- the highlight's whisker changes ink where it crosses into the bar,
+       so both halves contrast with whatever is behind them -->
+  <g stroke="#e9e6e2" stroke-width="2" stroke-linecap="square">
+    <path d="M1231 221v24"/><path d="M1214 221h34"/>
+  </g>
   <g stroke="#1b1a19" stroke-width="2" stroke-linecap="square">
-    <path d="M1231 221v48"/><path d="M1214 221h34"/><path d="M1214 269h34"/>
+    <path d="M1231 245v24"/><path d="M1214 269h34"/>
   </g>
 
   <!-- ticks -->
