@@ -55,8 +55,18 @@ screenshots of the actual work.
 
     pnpm build
 
-Output is static in `dist/`, deployable to Cloudflare Pages, GitHub Pages or
-Railway with no adapter.
+Output is static in `dist/`.
+
+## Deploy
+
+Production is a Cloudflare Pages project (`personal-website`) connected to this
+repository. Pushing to `main` builds and deploys automatically to
+<https://personal-website-c4t.pages.dev>; pushing any other branch, or opening a
+pull request, produces a preview URL instead. There is no workflow file and no
+token in the repository — Cloudflare runs `pnpm run build` and serves `dist/`.
+
+Node and pnpm versions come from `.nvmrc` and `packageManager`, which the Pages
+build image reads directly. Do not replace them with dashboard variables.
 
 ## Design reference
 
