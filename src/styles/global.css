@@ -222,6 +222,43 @@ main {
   object-fit: cover;
 }
 
+/* Authorship claim. It sits in the right margin on wide screens, aligned with
+   the greeting, and becomes a note above the copy when there is no margin big
+   enough to hold it. */
+.intro-note {
+  max-width: 20rem;
+  margin: 0 0 0.9em;
+  color: var(--fg-subtle);
+  font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.15rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+@media (min-width: 72rem) {
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
+    max-width: none;
+  }
+
+  .intro-head,
+  .intro-copy,
+  .intro-cta {
+    grid-column: 1;
+  }
+
+  .intro-note {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    margin: 0.2em 0 0;
+    text-align: right;
+  }
+}
+
 .intro-copy p {
   max-width: 36em;
   margin: 0 0 1em;

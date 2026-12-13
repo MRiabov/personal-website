@@ -33,6 +33,10 @@ const areas = (await getCollection('pages', ({ data }) => data.kind === 'area'))
       <h1 class="greeting">{greeting}</h1>
     </div>
 
+    {/* Authorship claim, set in the serif italic the site reserves for the
+        human voice. On wide screens it sits top-right, beside the greeting. */}
+    {home.data.statement && <p class="intro-note">{home.data.statement}</p>}
+
     <div class="intro-copy">
       <Content />
     </div>

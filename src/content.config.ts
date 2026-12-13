@@ -12,6 +12,7 @@ const pages = defineCollection({
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     greeting: z.string().optional(),
+    statement: z.string().optional(),
     avatar: z.string().optional(),
     avatarAlt: z.string().optional(),
     order: z.number().int().nonnegative(),

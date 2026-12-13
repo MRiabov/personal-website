@@ -61,7 +61,9 @@ Prose is the product; almost no JavaScript ships to the browser.
   is in `src/content.config.ts`.
 - Frontmatter fields: `title`, `nav`, `eyebrow`, `summary` (homepage card
   copy), `order` (nav and card position), `kind`, and optional `description`,
-  `cover`, `coverAlt`, `avatar`, `avatarAlt`, `greeting`.
+  `cover`, `coverAlt`, `avatar`, `avatarAlt`, `greeting`, `statement` (an
+  optional line on the homepage beside the greeting; on `home` it carries the
+  authorship claim).
 - There is no `lede` field. The first paragraph of a body is the lede and gets
   the larger serif treatment; `description` is meta-only and never rendered.
   Keep prose in the body rather than spreading it across frontmatter.
