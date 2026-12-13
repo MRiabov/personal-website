@@ -11,5 +11,8 @@
   "dependencies": {
     "@astrojs/mdx": "^4.3.0",
     "astro": "^5.13.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
