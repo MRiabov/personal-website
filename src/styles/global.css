@@ -364,14 +364,33 @@ main {
   font-weight: 500;
 }
 
+/* Lists are set tighter than paragraphs: a run of list items is one block of
+   thinking, and default spacing makes every bullet read as its own paragraph. */
 .prose ul,
 .prose ol {
-  margin: 0 0 1.5rem;
-  padding-left: 1.1rem;
+  margin: 0 0 1.15rem;
+  padding-left: 1.05rem;
 }
 
 .prose li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.18rem;
+  line-height: 1.5;
+}
+
+.prose li:last-child {
+  margin-bottom: 0;
+}
+
+/* A blank line between two bullets makes Markdown wrap each item's text in a
+   `<p>`, and the browser's paragraph margin then spaces those items like
+   paragraphs. Kill that margin so a "loose" list reads the same as a tight one;
+   a genuinely multi-paragraph item still gets air between its paragraphs. */
+.prose li > p {
+  margin: 0;
+}
+
+.prose li > p + p {
+  margin-top: 0.6rem;
 }
 
 .prose blockquote {
