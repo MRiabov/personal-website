@@ -21,6 +21,11 @@ Prose is the product; almost no JavaScript ships to the browser.
 - Deployment target is undecided on purpose; the build is host-agnostic. Only
   `site` in `astro.config.mjs` is host-specific, and it is unset until a domain
   is chosen.
+- The build runs on Cloudflare's image, so versions are pinned in the repo, not
+  in a dashboard field: `.nvmrc` (22, Astro 7 needs >= 22.23.4) and
+  `packageManager` in `package.json` (pnpm 11, the first version to understand
+  `allowBuilds`; an older pnpm silently skips sharp's postinstall and the build
+  dies on `MissingSharp`).
 
 ## Content model
 
