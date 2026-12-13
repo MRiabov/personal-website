@@ -81,6 +81,11 @@ Prose is the product; almost no JavaScript ships to the browser.
   `src/assets/images/` so it has a meaningful name and is not mixed with prose.
 - `src/components/CoverCard.astro` renders the homepage grid from frontmatter;
   replacing a cover is a frontmatter change plus a file in `public/images/`.
+- The favicon set is `public/favicon.ico` (16/32/48, PNG-embedded),
+  `public/favicon-32.png` and `public/apple-touch-icon.png`, linked from
+  `Page.astro`. All three are crops of `portrait.webp`, tightened 1.18x so the
+  face fills the tile at 16px; regenerate them together if the portrait changes,
+  since a looser crop reads as a grey smudge in a tab strip.
 
 ## Writing rules
 
