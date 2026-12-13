@@ -1,25 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
   <defs>
-    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
-      <path d="M80 0H0V80" fill="none" stroke="#2f2d2b" stroke-width="1"/>
+    <pattern id="minor" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#262524" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="320" height="320" patternUnits="userSpaceOnUse">
+      <path d="M320 0H0V320" fill="none" stroke="#33302d" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="1600" height="900" fill="#1b1a19"/>
-  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#minor)"/>
+  <rect width="1600" height="900" fill="url(#major)"/>
+
+  <!-- window -->
   <g fill="none" stroke="#4a4744" stroke-width="2">
-    <rect x="180" y="210" width="560" height="470" rx="6"/>
-    <rect x="780" y="210" width="640" height="120" rx="6"/>
-    <rect x="780" y="370" width="640" height="120" rx="6"/>
-    <rect x="780" y="530" width="640" height="150" rx="6"/>
-    <path d="M180 290 H740"/>
+    <rect x="160" y="140" width="1280" height="620"/>
+    <path d="M160 222H1440"/>
+    <path d="M500 222V760"/>
   </g>
-  <g fill="none" stroke="#e8a087" stroke-width="3">
-    <rect x="220" y="330" width="220" height="140" rx="4"/>
-    <rect x="820" y="400" width="300" height="60" rx="4"/>
+  <g fill="#4a4744">
+    <circle cx="198" cy="181" r="5"/>
+    <circle cx="222" cy="181" r="5"/>
+    <circle cx="246" cy="181" r="5"/>
   </g>
-  <g fill="#8b867f">
-    <rect x="220" y="520" width="360" height="10" rx="5"/>
-    <rect x="220" y="550" width="280" height="10" rx="5"/>
+  <rect x="780" y="172" width="620" height="34" fill="none" stroke="#3a3835" stroke-width="1.5"/>
+
+  <!-- sidebar items -->
+  <g fill="#55504b">
+    <rect x="208" y="280" width="200" height="12"/>
+    <rect x="208" y="340" width="156" height="12"/>
+    <rect x="208" y="400" width="182" height="12"/>
+    <rect x="208" y="460" width="140" height="12"/>
+    <rect x="208" y="520" width="170" height="12"/>
+    <rect x="208" y="580" width="120" height="12"/>
   </g>
-  <text x="72" y="828" fill="#8b867f" font-family="monospace" font-size="19" letter-spacing="4">PRODUCT · COVER PLACEHOLDER</text>
+
+  <!-- content -->
+  <g fill="none" stroke="#4a4744" stroke-width="1.5">
+    <rect x="540" y="260" width="820" height="210"/>
+  </g>
+  <g stroke="#33302d" stroke-width="1">
+    <path d="M540 260L1360 470"/>
+    <path d="M1360 260L540 470"/>
+  </g>
+  <g fill="#57524d">
+    <rect x="540" y="520" width="620" height="13"/>
+    <rect x="540" y="552" width="520" height="13"/>
+    <rect x="540" y="584" width="430" height="13"/>
+    <rect x="540" y="630" width="180" height="38" opacity="0.7"/>
+  </g>
+
+  <!-- the block being worked on -->
+  <rect x="540" y="260" width="820" height="210" fill="none" stroke="#e8a087" stroke-width="2.5"/>
+  <g fill="#1b1a19" stroke="#e8a087" stroke-width="2.5">
+    <rect x="533" y="253" width="14" height="14"/>
+    <rect x="1353" y="253" width="14" height="14"/>
+    <rect x="533" y="463" width="14" height="14"/>
+    <rect x="1353" y="463" width="14" height="14"/>
+  </g>
 </svg>
