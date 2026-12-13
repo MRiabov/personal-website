@@ -20,17 +20,19 @@ Prose is the product; almost no JavaScript ships to the browser.
   with `MissingSharp` and no image is ever optimized.
 - Deployment: Cloudflare Pages, project `personal-website`, Git-integrated with
   `MRiabov/personal-website`. A push to `main` builds and deploys to
-  https://personal-website-c4t.pages.dev; other branches and pull requests get
-  preview URLs. There is no CI file: the whole pipeline is the Pages Git
-  integration, so the build settings (framework Astro, `pnpm run build`, output
-  `dist`, root `/`) live in the dashboard and cannot be changed from the repo.
+  https://maxriabov.com; other branches and pull requests get preview URLs.
+  There is no CI file: the whole pipeline is the Pages Git integration, so the
+  build settings (framework Astro, `pnpm run build`, output `dist`, root `/`)
+  live in the dashboard and cannot be changed from the repo.
 - No build environment variables are configured, and none should be needed. The
   Pages image reads `.nvmrc` and `packageManager` from the repo and logs
   `nodejs@22.23.4, pnpm@11.24.0`; that is what keeps the hosted build identical
   to a local one.
-- `site` in `astro.config.mjs` is still unset, because nothing needs absolute
-  URLs yet. Set it when a custom domain is attached, not to the `.pages.dev`
-  hostname.
+- `site` in `astro.config.mjs` is `https://maxriabov.com` and drives the
+  canonical tag on every page. Both the apex and `www` are attached to the
+  Pages project and neither redirects to the other, so the canonical tag is what
+  keeps them from competing; if a host redirect is ever added, the canonical
+  stays correct as written.
 - The build runs on Cloudflare's image, so versions are pinned in the repo, not
   in a dashboard field: `.nvmrc` (22, Astro 7 needs >= 22.23.4) and
   `packageManager` in `package.json` (pnpm 11, the first version to understand

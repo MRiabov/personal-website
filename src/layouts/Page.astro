@@ -21,6 +21,7 @@ const nav = (await getCollection('pages', ({ data }) => data.kind !== 'home')).s
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {description && <meta name="description" content={description} />}
     <meta name="color-scheme" content="dark" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
