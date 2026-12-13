@@ -10,7 +10,7 @@ Prose is the product; almost no JavaScript ships to the browser.
 
 ## Stack and commands
 
-- Astro 5 with the MDX integration, pnpm, TypeScript strict.
+- Astro 7 with the MDX integration, pnpm, TypeScript strict.
 - `pnpm dev` for a local preview, `pnpm build` for `dist/`, `pnpm preview` to
   serve the build.
 - `pnpm-workspace.yaml` carries `allowBuilds` for esbuild and sharp because pnpm
