@@ -1,10 +1,6 @@
-/* Design tokens follow truth-and-beauty.net: warm surfaces, a single warm
-   accent, light grotesk body text, serif italic for the human voice, and
-   uppercase monospaced labels. Two palettes carry that language — warm ink
-   for the default dark theme, warm paper for `prefers-color-scheme: light`.
-   The token ladder is the same in both, with ratios matched so a label or a
-   caption sits at the same weight against either surface: headings ~13:1,
-   body ~9:1, secondary labels ~6:1, captions ~4.5:1, hairlines ~1.9:1. */
+/* Design tokens follow truth-and-beauty.net: warm dark surfaces, a single
+   warm accent, light grotesk body text, serif italic for the human voice,
+   and uppercase monospaced labels. */
 
 :root {
   --surface: #232221;
@@ -18,37 +14,13 @@
   --fg-subtle: #a8a39d;
   --fg-faint: #8b867f;
   --accent: #e8a087;
-  /* Hover moves away from the surface: brighter on ink, deeper on paper. */
-  --accent-hover: #ffc5b4;
+  --accent-soft: #ffc5b4;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --measure: 40rem;
   --container: 76rem;
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
-}
-
-/* Paper. The site follows the OS setting instead of shipping a toggle: a
-   switch costs JavaScript plus a stored class that must land before first
-   paint, and a personal site should not flash the wrong theme to earn it.
-   `--accent` is much deeper than the ink palette's because a warm highlight
-   luminous enough to sit on #232221 drops to 1.9:1 on paper — unreadable as
-   link text. The deeper terracotta keeps the same warmth at 5.1:1. */
-@media (prefers-color-scheme: light) {
-  :root {
-    --surface: #f5f2ec;
-    --surface-raised: #fcfaf6;
-    --surface-sunken: #ece7dd;
-    --line: #b6ac9b;
-    --line-soft: #ddd6c9;
-    --heading: #1f1b17;
-    --fg: #2d2823;
-    --fg-muted: #443e36;
-    --fg-subtle: #615a4f;
-    --fg-faint: #776e61;
-    --accent: #a84a22;
-    --accent-hover: #7e3512;
-  }
 }
 
 *,
@@ -59,7 +31,7 @@
 
 html {
   background: var(--surface);
-  color-scheme: light dark;
+  color-scheme: dark;
 }
 
 body {
@@ -94,7 +66,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--accent-soft);
   text-decoration-color: currentColor;
 }
 
@@ -182,7 +154,7 @@ p {
 }
 
 .wordmark:hover {
-  color: var(--accent-hover);
+  color: var(--accent-soft);
 }
 
 .masthead nav ul {
@@ -279,8 +251,8 @@ main {
 }
 
 .cta:hover {
-  color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  color: var(--accent-soft);
+  border-color: var(--accent-soft);
 }
 
 .block {
@@ -344,7 +316,7 @@ main {
 }
 
 .cover a:hover .cover-title {
-  color: var(--accent-hover);
+  color: var(--accent-soft);
 }
 
 .cover-summary {

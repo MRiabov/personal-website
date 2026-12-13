@@ -84,18 +84,8 @@ Prose is the product; almost no JavaScript ships to the browser.
   `image.layout` in `astro.config.mjs` applies to Markdown images too. Dropping
   a screenshot next to the `.mdx` and referencing it relatively is fine; prefer
   `src/assets/images/` so it has a meaningful name and is not mixed with prose.
-- `src/components/CoverCard.astro` renders the homepage grid from frontmatter.
-  A cover is a pair of drawings, `cover-*.svg` and `cover-*-light.svg`, and the
-  schema refuses `cover` without `coverLight`, so a light-mode visitor never
-  sees an ink plate on paper. The pairs are drawn, not filtered: the plates are
-  charts, so the paper version needs a paper ground and the deeper accent. The
-  light file is the dark one with its palette swapped, and the swap is
-  one-for-one — plate `#1b1a19`→`#ece7dd`, minor grid `#262524`→`#ded5c4`,
-  major grid `#33302d`→`#d5cbb8`, dashed rules `#2b2927`→`#d2c8b6`, outline
-  `#3a3835`→`#c8bdab`, axis `#4a4744`→`#9a9082`, bars `#55504b`/`#57524d`→
-  `#ada392`, edges `#56514c`→`#857c6e`, points `#5a5550`→`#9c9284`, baseline
-  `#6b6660`→`#867d70`, node strokes `#6f6a65`→`#8a8173`, ink
-  `#e9e6e2`→`#332e28`, accent `#e8a087`→`#a84a22`. Edit the pair together.
+- `src/components/CoverCard.astro` renders the homepage grid from frontmatter;
+  replacing a cover is a frontmatter change plus a file in `public/images/`.
 - The favicon set is `public/favicon.ico` (16/32/48, PNG-embedded),
   `public/favicon-32.png` and `public/apple-touch-icon.png`, linked from
   `Page.astro`. All three are crops of `portrait.webp`, tightened 1.18x so the
@@ -124,27 +114,9 @@ Prose is the product; almost no JavaScript ships to the browser.
 
 ## Design constraints
 
-- Tokens live at the top of `src/styles/global.css`. Warm surfaces,
-  `#e8a087` as the accent, IBM Plex Sans at weight 300 for body, IBM Plex
+- Tokens live at the top of `src/styles/global.css`. Warm dark surfaces,
+  `#e8a087` as the only accent, IBM Plex Sans at weight 300 for body, IBM Plex
   Serif italic for the lede and quotes, IBM Plex Mono uppercase for labels.
-- Two palettes carry that language: warm ink is the default, warm paper
-  (`#f5f2ec`) arrives through `@media (prefers-color-scheme: light)`. The site
-  follows the OS setting and ships no toggle on purpose — a switch costs
-  JavaScript plus a stored class that has to land before first paint, and a
-  static site should not flash the wrong theme to earn one. Do not add a
-  light/dark switcher without deciding that cost out loud.
-- The token ladder is identical in both palettes and its ratios are matched, so
-  nothing re-tunes per theme: headings ~13:1, body ~9:1, secondary labels ~6:1,
-  captions ~4.5:1, hairlines ~1.9:1. Components must read from tokens and never
-  hardcode a colour; a hardcoded `#1b1a19` is invisible in one of the two.
-- `--accent` is not the same hue in both. `#e8a087` is luminous enough to sit on
-  ink at 7.4:1 but drops to 1.9:1 on paper, where link text must clear 4.5:1,
-  so light mode uses the deeper terracotta `#a84a22` (5.1:1). Hover
-  (`--accent-hover`) moves away from the surface: brighter on ink, deeper on
-  paper.
-- The two surface colours appear twice: as tokens and in the `theme-color` and
-  `color-scheme` meta tags in `Page.astro`, because the browser paints the
-  address bar before any CSS is parsed. Change both together.
 - Hairline rules and borders instead of cards, shadows or rounded corners. Two
   accent uses on one screen is a bug.
 - No gradients, glows, emoji headings, scroll animations, or illustration that
@@ -169,7 +141,5 @@ work, so a branch plus a worktree costs more than it protects.
 
     pnpm build
 
-Nothing else gates the site yet. If a change touches the layout or a colour
-token, check the homepage and one area page at 1440px and 390px, once with the
-OS in light and once in dark (DevTools: Rendering → Emulate CSS
-`prefers-color-scheme`).
+Nothing else gates the site yet. If a change touches the layout, check the
+homepage and one area page at 1440px and 390px.
