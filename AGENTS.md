@@ -33,6 +33,22 @@ Prose is the product; almost no JavaScript ships to the browser.
   Pages project and neither redirects to the other, so the canonical tag is what
   keeps them from competing; if a host redirect is ever added, the canonical
   stays correct as written.
+- DNS: the domain is registered at Porkbun, but its nameservers are
+  `dora`/`kyrie.ns.cloudflare.com`, so the `maxriabov.com` zone in Cloudflare is
+  authoritative. The apex is a proxied `CNAME` to
+  `personal-website-c4t.pages.dev` (Cloudflare flattens it; an apex cannot be a
+  real CNAME), with the same record on `www`. Certificates are Google Trust
+  Services and issue on their own once those records resolve.
+- Do not delete the zone's `MX` and SPF `TXT` records. They point at
+  `fwd1/fwd2.porkbun.com` and belong to Porkbun email forwarding, not to the
+  site. When the domain joined Cloudflare, the zone imported Porkbun's parking
+  records — three `A` records at the apex and `www`/`*` `CNAME`s to
+  `uixie.porkbun.com` — and served the parking page with a 302 until those were
+  replaced. If the site ever starts redirecting to `*.l.ink` or `porkbun.com`
+  again, that import is the thing to look for.
+- Local `dig` on this machine is unreliable (port 53 is intercepted and returns
+  stale answers). Check DNS over HTTPS instead:
+  `curl 'https://dns.google/resolve?name=maxriabov.com&type=A'`.
 - The build runs on Cloudflare's image, so versions are pinned in the repo, not
   in a dashboard field: `.nvmrc` (22, Astro 7 needs >= 22.23.4) and
   `packageManager` in `package.json` (pnpm 11, the first version to understand
