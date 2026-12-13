@@ -10,6 +10,10 @@ coverAlt: Placeholder cover for the LLM systems area
 ---
 
 import Figure from '../../components/Figure.astro';
+import FigurePair from '../../components/FigurePair.astro';
+import adsMissingTargets from '../../assets/images/llm/ads-missing-targets.png';
+import adsReportPageOne from '../../assets/images/llm/ads-insight-report-1.png';
+import adsReportPageTwo from '../../assets/images/llm/ads-insight-report-2.png';
 
 {/* Flagship: product launch research. Same shape as the other page:
     what it does, the decision, what shipped, one number. */}
@@ -26,7 +30,7 @@ From them, further narrow candidates per product by using a classifier on whethe
 
 Result: This proposal system paired with disabling unprofitable and scaling profitable placements has yielded 90k revenue at great cost of sale from June to late October.
 
-![Amazon Ads Missing Targets](image_3.png)
+<Figure src={adsMissingTargets} alt="Amazon Ads Missing Targets" />
 
 {/* Supporting items, two or three sentences each. Group them under a
     heading only when they genuinely belong together. */}
@@ -40,8 +44,18 @@ Task: Give weekly recommendations on optimization of inventory management, adver
 Action: Due to cost requirements and complexity of decisions, create a predefined set of recommendations given to the user with predefined SQL queries detecting anomalies. For every SQL result showing as anomaly, feed results and the SQL query into an agent and ask to enrich the recommendation given to end user by, if insufficient or questionable data, exploring adjacent SQL tables and join some data.
 
 Result: while agents couldn't find useful recommendations from bare "find recommendations on a given topic" prompt due to complexity of the database, the system successfully, regularly, and cost-efficiently proposed actions to take in the business, which: prevented stockouts, stopped unprofitable ad spend.
-![Ads insight report higlighting action needed in Google Ads](image_1.png)
-![Ads insight report higlighting action needed in Google Ads, page 2](image_2.png)
+<FigurePair
+  items={[
+    {
+      src: adsReportPageOne,
+      alt: 'Ads insight report higlighting action needed in Google Ads',
+    },
+    {
+      src: adsReportPageTwo,
+      alt: 'Ads insight report higlighting action needed in Google Ads, page 2',
+    },
+  ]}
+/>
 
 ## Product launch research
 

@@ -10,6 +10,7 @@ coverAlt: Placeholder cover for the research area
 ---
 
 import Figure from '../../components/Figure.astro';
+import longcadTask from '../../assets/images/research/longcad-qa-task-example.png';
 
 {/* Flagship. The only area where figures and a small results table carry
     the page, so plan one chart here even if it is hand-drawn from the
@@ -24,7 +25,7 @@ LLMs have become notably strong in CAD reconstruction, with open, training-ready
 *I am the only author of the paper.*
 
 <Figure
-  src="/images/longcad-qa-task-example.png"
+  src={longcadTask}
   alt="A CAD-QA task card on the left stating two numbered clues about the target edge, with the answer 12.57 mm; on the right, an isometric render of the plate with the target edge, the top face and the cylindrical face each marked."
   caption="A sample task from LongCAD-QA: given a CAD model, the model needs to geometrically comphrehend and reason about how the CAD model is constructed, going through hints to the solution one by one, until it arrives at one, unambiguous answer."
 />

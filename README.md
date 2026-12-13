@@ -25,14 +25,22 @@ Prose lives in one place. A page's opening line is simply its first paragraph;
 there is no separate lede field. `description` exists for the meta tag and is
 never rendered.
 
-Screenshots and charts go in `public/images/` and are placed with the `Figure`
-component:
+Screenshots and charts go in `src/assets/images/` and are placed with the
+`Figure` component, which imports the image so Astro can resize and convert it
+at build time:
 
 ```mdx
 import Figure from '../../components/Figure.astro';
+import example from '../../assets/images/area/example.png';
 
-<Figure src="/images/example.png" alt="..." caption="..." />
+<Figure src={example} alt="..." caption="..." />
 ```
+
+Two images that belong together use `FigurePair.astro` with `items={[{ src, alt
+}, { src, alt }]}`; they sit side by side and stack on a phone.
+
+Images in `public/images/` are copied verbatim and never optimized, which is
+correct only for the cover SVGs and the pre-sized `portrait.webp`.
 
 Cover art for the homepage cards is set per area in frontmatter. The four
 `cover-*.svg` files are engineered placeholders and should be replaced by

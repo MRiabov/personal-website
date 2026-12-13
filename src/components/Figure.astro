@@ -1,14 +1,19 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
-  src: string;
+  src: ImageMetadata;
   alt: string;
   caption?: string;
+  /** Overrides the default, which assumes the image fills `.entry` (52rem). */
+  sizes?: string;
 }
 
-const { src, alt, caption } = Astro.props;
+const { src, alt, caption, sizes = '(min-width: 52rem) 52rem, 100vw' } = Astro.props;
 ---
 
 <figure class="figure">
-  <img src={src} alt={alt} loading="lazy" />
+  <Image src={src} alt={alt} sizes={sizes} loading="lazy" />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

@@ -387,16 +387,33 @@ main {
 
 /* Figures */
 
+/* Any image in the prose column, including a bare Markdown `![]()` screenshot,
+   so a pasted image gets the same treatment as one placed through Figure.astro.
+   `max-width` rather than `width: 100%` keeps images smaller than the column
+   at their own size instead of upscaling them. */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
 .figure {
   margin: 2rem 0 2.5rem;
 }
 
-.figure img {
-  display: block;
+.figure-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Equal columns: let each image fill its cell so the pair reads as one block
+   instead of two cards of slightly different widths. */
+.figure-pair-grid img {
   width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 2px;
 }
 
 .figure figcaption {
@@ -568,6 +585,11 @@ main {
 
 @media (max-width: 44rem) {
   .covers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Two reports side by side become unreadable on a phone, so stack them. */
+  .figure-pair-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -15,6 +15,9 @@ Prose is the product; almost no JavaScript ships to the browser.
   serve the build.
 - `pnpm-workspace.yaml` carries `allowBuilds` for esbuild and sharp because pnpm
   11 refuses postinstall scripts otherwise. Do not remove it.
+- `sharp` is a direct devDependency because `astro:assets` needs it to process
+  images. It is not optional: without it in `package.json`, `pnpm build` fails
+  with `MissingSharp` and no image is ever optimized.
 - Deployment target is undecided on purpose; the build is host-agnostic. Only
   `site` in `astro.config.mjs` is host-specific, and it is unset until a domain
   is chosen.
@@ -31,8 +34,18 @@ Prose is the product; almost no JavaScript ships to the browser.
   Keep prose in the body rather than spreading it across frontmatter.
 - Page structure is headings inside the MDX file; the layout adds the eyebrow,
   h1, lede and footer. Do not hardcode page copy in `.astro` files.
-- Images live in `public/images/` and are placed with `Figure.astro`, always
-  with a caption describing what the reader is looking at and why it matters.
+- Screenshots, charts and figures live in `src/assets/images/` (grouped per
+  page) and are imported, not referenced by URL, so Astro resizes and converts
+  them at build time. Place them with `Figure.astro` for a single image or
+  `FigurePair.astro` for two side by side, ideally with a caption describing
+  what the reader is looking at and why it matters.
+- `public/images/` is only for files that must be served byte-for-byte: the
+  cover SVGs and the pre-sized `portrait.webp`. Anything there skips image
+  optimization entirely, so do not put screenshots in it.
+- A bare Markdown `![](relative.png)` also works and is optimized the same way:
+  `image.layout` in `astro.config.mjs` applies to Markdown images too. Dropping
+  a screenshot next to the `.mdx` and referencing it relatively is fine; prefer
+  `src/assets/images/` so it has a meaningful name and is not mixed with prose.
 - `src/components/CoverCard.astro` renders the homepage grid from frontmatter;
   replacing a cover is a frontmatter change plus a file in `public/images/`.
 
