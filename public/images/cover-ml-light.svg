@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <pattern id="minor" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ded5c4" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="320" height="320" patternUnits="userSpaceOnUse">
+      <path d="M320 0H0V320" fill="none" stroke="#d5cbb8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#ece7dd"/>
+  <rect width="1600" height="900" fill="url(#minor)"/>
+  <rect width="1600" height="900" fill="url(#major)"/>
+
+  <!-- axis -->
+  <g stroke="#9a9082" stroke-width="2" fill="none">
+    <path d="M240 170V740"/>
+    <path d="M240 740H1420"/>
+  </g>
+  <g stroke="#d2c8b6" stroke-width="1" stroke-dasharray="1 8">
+    <path d="M260 300H1420"/>
+    <path d="M260 400H1420"/>
+    <path d="M260 500H1420"/>
+    <path d="M260 600H1420"/>
+  </g>
+
+  <!-- observations -->
+  <g fill="#9c9284" opacity="0.55">
+    <circle cx="360" cy="672" r="4"/><circle cx="404" cy="642" r="4"/>
+    <circle cx="470" cy="700" r="4"/><circle cx="520" cy="584" r="4"/>
+    <circle cx="562" cy="638" r="4"/><circle cx="618" cy="556" r="4"/>
+    <circle cx="664" cy="612" r="4"/><circle cx="726" cy="530" r="4"/>
+    <circle cx="778" cy="566" r="4"/><circle cx="830" cy="486" r="4"/>
+    <circle cx="876" cy="540" r="4"/><circle cx="936" cy="452" r="4"/>
+    <circle cx="992" cy="498" r="4"/><circle cx="1052" cy="418" r="4"/>
+    <circle cx="1108" cy="470" r="4"/><circle cx="1160" cy="382" r="4"/>
+    <circle cx="1218" cy="440" r="4"/><circle cx="1276" cy="352" r="4"/>
+    <circle cx="1332" cy="396" r="4"/><circle cx="1372" cy="330" r="4"/>
+  </g>
+
+  <!-- baseline model -->
+  <path d="M320 655L480 640L640 655L800 605L960 615L1120 580L1280 595L1400 560"
+        fill="none" stroke="#867d70" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- candidate model -->
+  <path d="M320 620L480 570L640 595L800 455L960 490L1120 375L1280 390L1400 285"
+        fill="none" stroke="#a84a22" stroke-width="3.5" stroke-linejoin="round"/>
+  <g fill="#ece7dd" stroke="#a84a22" stroke-width="2.5">
+    <circle cx="480" cy="570" r="7"/>
+    <circle cx="640" cy="595" r="7"/>
+    <circle cx="800" cy="455" r="7"/>
+    <circle cx="960" cy="490" r="7"/>
+    <circle cx="1120" cy="375" r="7"/>
+    <circle cx="1280" cy="390" r="7"/>
+  </g>
+  <circle cx="1400" cy="285" r="11" fill="#a84a22"/>
+
+  <!-- ticks -->
+  <g stroke="#9a9082" stroke-width="2">
+    <path d="M320 740v12"/><path d="M480 740v12"/><path d="M640 740v12"/>
+    <path d="M800 740v12"/><path d="M960 740v12"/><path d="M1120 740v12"/>
+    <path d="M1280 740v12"/><path d="M1400 740v12"/>
+  </g>
+</svg>

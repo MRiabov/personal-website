@@ -79,8 +79,18 @@ Prose is the product; almost no JavaScript ships to the browser.
   `image.layout` in `astro.config.mjs` applies to Markdown images too. Dropping
   a screenshot next to the `.mdx` and referencing it relatively is fine; prefer
   `src/assets/images/` so it has a meaningful name and is not mixed with prose.
-- `src/components/CoverCard.astro` renders the homepage grid from frontmatter;
-  replacing a cover is a frontmatter change plus a file in `public/images/`.
+- `src/components/CoverCard.astro` renders the homepage grid from frontmatter.
+  A cover is a pair of drawings, `cover-*.svg` and `cover-*-light.svg`, and the
+  schema refuses `cover` without `coverLight`, so a light-mode visitor never
+  sees an ink plate on paper. The pairs are drawn, not filtered: the plates are
+  charts, so the paper version needs a paper ground and the deeper accent. The
+  light file is the dark one with its palette swapped, and the swap is
+  one-for-one — plate `#1b1a19`→`#ece7dd`, minor grid `#262524`→`#ded5c4`,
+  major grid `#33302d`→`#d5cbb8`, dashed rules `#2b2927`→`#d2c8b6`, outline
+  `#3a3835`→`#c8bdab`, axis `#4a4744`→`#9a9082`, bars `#55504b`/`#57524d`→
+  `#ada392`, edges `#56514c`→`#857c6e`, points `#5a5550`→`#9c9284`, baseline
+  `#6b6660`→`#867d70`, node strokes `#6f6a65`→`#8a8173`, ink
+  `#e9e6e2`→`#332e28`, accent `#e8a087`→`#a84a22`. Edit the pair together.
 - The favicon set is `public/favicon.ico` (16/32/48, PNG-embedded),
   `public/favicon-32.png` and `public/apple-touch-icon.png`, linked from
   `Page.astro`. All three are crops of `portrait.webp`, tightened 1.18x so the

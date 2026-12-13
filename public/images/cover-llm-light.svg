@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <pattern id="minor" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ded5c4" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="320" height="320" patternUnits="userSpaceOnUse">
+      <path d="M320 0H0V320" fill="none" stroke="#d5cbb8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#ece7dd"/>
+  <rect width="1600" height="900" fill="url(#minor)"/>
+  <rect width="1600" height="900" fill="url(#major)"/>
+
+  <!-- edges: input column -> model column -> output column -->
+  <g fill="none" stroke="#857c6e" stroke-width="1.8" opacity="0.45">
+    <path d="M270 300C510 300 560 210 800 210"/>
+    <path d="M270 300C510 300 560 370 800 370"/>
+    <path d="M270 450C510 450 560 370 800 370"/>
+    <path d="M270 450C510 450 560 530 800 530"/>
+    <path d="M270 600C510 600 560 530 800 530"/>
+    <path d="M270 600C510 600 560 690 800 690"/>
+    <path d="M800 210C1040 210 1090 270 1330 270"/>
+    <path d="M800 210C1040 210 1090 400 1330 400"/>
+    <path d="M800 370C1040 370 1090 530 1330 530"/>
+    <path d="M800 530C1040 530 1090 530 1330 530"/>
+    <path d="M800 530C1040 530 1090 660 1330 660"/>
+    <path d="M800 690C1040 690 1090 660 1330 660"/>
+  </g>
+  <g fill="none" stroke="#857c6e" stroke-width="1.8" opacity="0.2">
+    <path d="M270 300C510 300 560 530 800 530"/>
+    <path d="M270 600C510 600 560 370 800 370"/>
+    <path d="M800 370C1040 370 1090 660 1330 660"/>
+    <path d="M800 690C1040 690 1090 270 1330 270"/>
+    <path d="M800 690C1040 690 1090 530 1330 530"/>
+  </g>
+
+  <!-- one token's path, highlighted -->
+  <g fill="none" stroke="#a84a22" stroke-width="3" stroke-linecap="round">
+    <path d="M270 450C510 450 560 370 800 370"/>
+    <path d="M800 370C1040 370 1090 400 1330 400"/>
+  </g>
+
+  <!-- nodes -->
+  <g fill="#ece7dd" stroke="#8a8173" stroke-width="2">
+    <circle cx="270" cy="300" r="9"/>
+    <circle cx="270" cy="600" r="9"/>
+    <circle cx="800" cy="210" r="13"/>
+    <circle cx="800" cy="530" r="13"/>
+    <circle cx="800" cy="690" r="13"/>
+    <circle cx="1330" cy="270" r="10"/>
+    <circle cx="1330" cy="530" r="10"/>
+    <circle cx="1330" cy="660" r="10"/>
+  </g>
+  <g fill="#ece7dd" stroke="#a84a22" stroke-width="2.5">
+    <circle cx="270" cy="450" r="14"/>
+    <circle cx="800" cy="370" r="17"/>
+    <circle cx="1330" cy="400" r="14"/>
+  </g>
+  <g fill="#a84a22">
+    <circle cx="270" cy="450" r="4"/>
+    <circle cx="800" cy="370" r="5"/>
+    <circle cx="1330" cy="400" r="4"/>
+  </g>
+</svg>

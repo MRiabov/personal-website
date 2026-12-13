@@ -6,10 +6,11 @@ interface Props {
   title: string;
   summary: string;
   cover?: string;
+  coverLight?: string;
   coverAlt: string;
 }
 
-const { href, index, label, title, summary, cover, coverAlt } = Astro.props;
+const { href, index, label, title, summary, cover, coverLight, coverAlt } = Astro.props;
 ---
 
 <li class="cover">
@@ -17,7 +18,13 @@ const { href, index, label, title, summary, cover, coverAlt } = Astro.props;
     {
       cover && (
         <span class="cover-media">
-          <img src={cover} alt={coverAlt} width="1600" height="900" loading="lazy" />
+          {/* The plates are charts drawn in ink; on paper they need a paper
+              background and a deeper accent, so the light drawing is its own
+              file and the browser picks one before it paints. */}
+          <picture>
+            {coverLight && <source media="(prefers-color-scheme: light)" srcset={coverLight} />}
+            <img src={cover} alt={coverAlt} width="1600" height="900" loading="lazy" />
+          </picture>
         </span>
       )
     }

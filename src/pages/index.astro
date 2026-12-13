@@ -54,6 +54,7 @@ const areas = (await getCollection('pages', ({ data }) => data.kind === 'area'))
             title={entry.data.title}
             summary={entry.data.summary ?? entry.data.title}
             cover={entry.data.cover}
+            coverLight={entry.data.coverLight}
             coverAlt={entry.data.coverAlt ?? entry.data.title}
           />
         ))
