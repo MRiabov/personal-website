@@ -37,13 +37,13 @@
   </g>
 
   <!-- uncertainty on a few, and on the highlighted one -->
-  <g stroke="#8b867f" stroke-width="2" stroke-linecap="square">
-    <path d="M415 446v48"/><path d="M397 446h36"/>
-    <path d="M823 431v48"/><path d="M805 431h36"/>
-    <path d="M1367 276v48"/><path d="M1349 276h36"/>
+  <g stroke="#e9e6e2" stroke-width="2" stroke-linecap="square">
+    <path d="M415 446v48"/><path d="M397 446h36"/><path d="M397 494h36"/>
+    <path d="M823 431v48"/><path d="M805 431h36"/><path d="M805 479h36"/>
+    <path d="M1367 276v48"/><path d="M1349 276h36"/><path d="M1349 324h36"/>
   </g>
-  <g stroke="#c9c5c0" stroke-width="2" stroke-linecap="square">
-    <path d="M1231 221v48"/><path d="M1213 221h36"/>
+  <g stroke="#1b1a19" stroke-width="2" stroke-linecap="square">
+    <path d="M1231 221v48"/><path d="M1213 221h36"/><path d="M1213 269h36"/>
   </g>
 
   <!-- ticks -->
