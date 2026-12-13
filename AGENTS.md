@@ -109,9 +109,27 @@ Prose is the product; almost no JavaScript ships to the browser.
 
 ## Design constraints
 
-- Tokens live at the top of `src/styles/global.css`. Warm dark surfaces,
-  `#e8a087` as the only accent, IBM Plex Sans at weight 300 for body, IBM Plex
+- Tokens live at the top of `src/styles/global.css`. Warm surfaces,
+  `#e8a087` as the accent, IBM Plex Sans at weight 300 for body, IBM Plex
   Serif italic for the lede and quotes, IBM Plex Mono uppercase for labels.
+- Two palettes carry that language: warm ink is the default, warm paper
+  (`#f5f2ec`) arrives through `@media (prefers-color-scheme: light)`. The site
+  follows the OS setting and ships no toggle on purpose — a switch costs
+  JavaScript plus a stored class that has to land before first paint, and a
+  static site should not flash the wrong theme to earn one. Do not add a
+  light/dark switcher without deciding that cost out loud.
+- The token ladder is identical in both palettes and its ratios are matched, so
+  nothing re-tunes per theme: headings ~13:1, body ~9:1, secondary labels ~6:1,
+  captions ~4.5:1, hairlines ~1.9:1. Components must read from tokens and never
+  hardcode a colour; a hardcoded `#1b1a19` is invisible in one of the two.
+- `--accent` is not the same hue in both. `#e8a087` is luminous enough to sit on
+  ink at 7.4:1 but drops to 1.9:1 on paper, where link text must clear 4.5:1,
+  so light mode uses the deeper terracotta `#a84a22` (5.1:1). Hover
+  (`--accent-hover`) moves away from the surface: brighter on ink, deeper on
+  paper.
+- The two surface colours appear twice: as tokens and in the `theme-color` and
+  `color-scheme` meta tags in `Page.astro`, because the browser paints the
+  address bar before any CSS is parsed. Change both together.
 - Hairline rules and borders instead of cards, shadows or rounded corners. Two
   accent uses on one screen is a bug.
 - No gradients, glows, emoji headings, scroll animations, or illustration that
@@ -136,5 +154,7 @@ work, so a branch plus a worktree costs more than it protects.
 
     pnpm build
 
-Nothing else gates the site yet. If a change touches the layout, check the
-homepage and one area page at 1440px and 390px.
+Nothing else gates the site yet. If a change touches the layout or a colour
+token, check the homepage and one area page at 1440px and 390px, once with the
+OS in light and once in dark (DevTools: Rendering → Emulate CSS
+`prefers-color-scheme`).

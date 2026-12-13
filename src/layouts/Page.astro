@@ -23,8 +23,12 @@ const nav = (await getCollection('pages', ({ data }) => data.kind !== 'home')).s
     <title>{title}</title>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {description && <meta name="description" content={description} />}
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#232221" />
+    <!-- Both palettes are declared here as well as in global.css: the browser
+         paints the address bar and form controls from this before any CSS is
+         parsed, so the tokens cannot be the single source for it. -->
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#232221" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
