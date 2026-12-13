@@ -72,6 +72,11 @@ Prose is the product; almost no JavaScript ships to the browser.
   them at build time. Place them with `Figure.astro` for a single image or
   `FigurePair.astro` for two side by side, ideally with a caption describing
   what the reader is looking at and why it matters.
+- Both figure components wrap the image in a link to the original file, and
+  `[...slug].astro` intercepts the click into a full-screen `<dialog>`, which is
+  how dense UI is read without leaving the page. With JavaScript off the link
+  still opens the image on its own, so a new figure needs no extra wiring. Do
+  not add a second copy of that viewer.
 - `public/images/` is only for files that must be served byte-for-byte: the
   cover SVGs and the pre-sized `portrait.webp`. Anything there skips image
   optimization entirely, so do not put screenshots in it.

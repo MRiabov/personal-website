@@ -25,7 +25,9 @@ const sizes =
   <div class="figure-pair-grid">
     {
       items.map((item) => (
-        <Image src={item.src} alt={item.alt} sizes={sizes} loading="lazy" />
+        <a href={item.src.src} target="_blank" rel="noopener">
+          <Image src={item.src} alt={item.alt} sizes={sizes} loading="lazy" />
+        </a>
       ))
     }
   </div>

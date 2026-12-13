@@ -14,6 +14,10 @@ const { src, alt, caption, sizes = '(min-width: 52rem) 52rem, 100vw' } = Astro.p
 ---
 
 <figure class="figure">
-  <Image src={src} alt={alt} sizes={sizes} loading="lazy" />
+  {/* The link is the no-JS fallback: without the viewer it opens the original
+      image on its own. Clicking it with JS on enlarges it in a <dialog>. */}
+  <a href={src.src} target="_blank" rel="noopener">
+    <Image src={src} alt={alt} sizes={sizes} loading="lazy" />
+  </a>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
