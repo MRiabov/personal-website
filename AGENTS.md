@@ -39,10 +39,21 @@ Prose is the product; almost no JavaScript ships to the browser.
   `personal-website-c4t.pages.dev` (Cloudflare flattens it; an apex cannot be a
   real CNAME), with the same record on `www`. Certificates are Google Trust
   Services and issue on their own once those records resolve.
-- Do not delete the zone's `MX` and SPF `TXT` records. They point at
-  `fwd1/fwd2.porkbun.com` and belong to Porkbun email forwarding, not to the
-  site. When the domain joined Cloudflare, the zone imported Porkbun's parking
-  records — three `A` records at the apex and `www`/`*` `CNAME`s to
+- Mail for `maxriabov.com` lives at Purelymail, not Porkbun. `MX` at
+  `mailserver.purelymail.com` (priority 50), the SPF
+  `include:_spf.purelymail.com`, the three `purelymailN._domainkey` CNAMEs,
+  `autoconfig`, the `_autodiscover._tcp` SRV and `_dmarc` all belong to that
+  mailbox; deleting or "tidying" any of them stops `max@maxriabov.com` receiving
+  or drops it to spam. `_dmarc` is a hand-written `TXT` at `p=none` on purpose,
+  not Purelymail's `dmarcroot.purelymail.com` CNAME — that one publishes
+  `p=reject` with no `rua` and would take both the reporting and the policy out
+  of our hands.
+- Zone changes go through the Cloudflare API; the gitignored `.env` holds
+  `CLOUDFLARE_DNS_EDITING_TOKEN` and `CLOUDFLARE_PAGES_WRITE_TOKEN`. The DNS
+  token also reaches `runaudit.ai`, so treat it as a production credential:
+  never commit it, print it, or paste it into a session.
+- Historical: when the domain joined Cloudflare, the zone imported Porkbun's
+  parking records — three `A` records at the apex and `www`/`*` `CNAME`s to
   `uixie.porkbun.com` — and served the parking page with a 302 until those were
   replaced. If the site ever starts redirecting to `*.l.ink` or `porkbun.com`
   again, that import is the thing to look for.
