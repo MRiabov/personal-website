@@ -25,7 +25,7 @@ Action: Use standard production practices for a ML deployment system:
 
 - Durability:
   - Use a workflow orchestrator (hatchet.run, similar to Apache Airflow) to manage stateful workflows and persist workflow steps independently
-  - Do not store state on the worker machine to survive restarts or failures on the worker in order to 
+  - Do not store state on the worker machine to survive restarts or changing machines.
 Performance:
   - Optimize SQL queries:
     - Process as much of forecast without leaving the database in order to not incur network limits,
