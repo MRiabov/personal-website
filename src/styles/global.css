@@ -559,9 +559,9 @@ main {
 }
 
 /* Screenshot viewer. One <dialog> per article page, filled by the click
-   handler in [...slug].astro; it covers the viewport and centres the image at
-   its largest size that still fits. Opaque rather than a dimmed backdrop, so
-   the dense UI in a screenshot is not competing with the prose behind it. */
+   handler in [...slug].astro; it covers the viewport and shows the image at the
+   full width of the screen. Opaque rather than a dimmed backdrop, so the dense
+   UI in a screenshot is not competing with the prose behind it. */
 dialog.lightbox {
   width: 100vw;
   height: 100dvh;
@@ -572,23 +572,26 @@ dialog.lightbox {
   border: 0;
   background: var(--surface-sunken);
   cursor: zoom-out;
+  /* A full-page screenshot is taller than the screen; scroll it rather than
+     shrink it, see the image rule below. */
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 dialog.lightbox[open] {
-  display: grid;
-  /* A definite row height: without it the row auto-sizes to the image, the
-     image's `max-height: 100%` resolves against itself, and a tall screenshot
-     renders at full width and runs off the bottom of the screen. */
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
+  display: flex;
 }
 
+/* Width only. Capping the height as well would scale a tall screenshot down to
+   fit the viewport, leaving its UI text smaller than the inline figure, which
+   is the opposite of what the viewer is for. Auto margins centre the image in
+   both axes while it fits, and collapse to zero once it scrolls. */
 dialog.lightbox img {
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 100%;
+  margin: auto;
   border: 1px solid var(--line);
   border-radius: 2px;
 }
