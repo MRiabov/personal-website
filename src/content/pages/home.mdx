@@ -9,15 +9,19 @@ avatarAlt: Portrait of Max Riabov
 statement: All text on this website is written by me, not by an LLM.
 ---
 
+import HowLink from '../../components/HowLink.astro';
+
 {/* Body of the homepage, below the area grid. Keep it short: this is a
-    few lines on how you work, then the reader follows a link. */}
+    few lines on how you work, then the reader follows a link. Each claim
+    ends in a "Here's how" pointer to the section that evidences it, so the
+    anchor must match the heading slug on that area page. */}
 
 I'm an AI engineer delivering high-profit analytics and automation solutions.
 
 I worked in startups and in the last year have delivered:
-* An advertising optimization system that brought 90k$ to our clients at great margins,
-* A system detecting profit-losing anomalies for Amazon clients (who have tens to hundreds of products, and it's relevant),
-* Platform for speeding up security audit using AI and business workflows; email chasing, and other manual processes done by security auditors.
+* An advertising optimization system that brought 90k$ to our clients at great margins. <HowLink href="/llm#advertising-optimisation" />
+* A system detecting profit-losing anomalies for Amazon clients (who have tens to hundreds of products, and it's relevant). <HowLink href="/llm#profit-increasing-recommendation-system" />
+* Platform for speeding up security audit using AI and business workflows; email chasing, and other manual processes done by security auditors. <HowLink href="/product#product-development-at-run-audit" />
 
 I'm actively looking for new work.
 

@@ -56,5 +56,17 @@ const { Content } = await render(page);
 
   // Clicking the image or anywhere around it closes; Escape is native.
   viewer?.addEventListener('click', () => viewer?.close());
+
+  // Section headings already carry an id from the Markdown pipeline. Add the
+  // visible handle for it, taken from that same id so the two cannot drift:
+  // every section becomes a URL you can copy out of the address bar.
+  for (const heading of document.querySelectorAll<HTMLElement>('.prose :is(h2, h3)[id]')) {
+    const anchor = document.createElement('a');
+    anchor.className = 'anchor';
+    anchor.href = `#${heading.id}`;
+    anchor.setAttribute('aria-label', 'Link to this section');
+    anchor.textContent = '#';
+    heading.append(anchor);
+  }
 </script>
 

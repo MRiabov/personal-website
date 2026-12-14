@@ -292,6 +292,41 @@ main {
   border-color: var(--accent-soft);
 }
 
+/* "Here's how" — the pointer that ends a claim in the intro list. Set in the
+   surrounding prose's own type at the same size, in the accent, so it reads as
+   the last words of the sentence rather than a label bolted onto it. */
+.how {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  white-space: nowrap;
+  color: var(--accent);
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.how:hover {
+  color: var(--accent-soft);
+  text-decoration-color: currentColor;
+}
+
+.how-arrow {
+  width: 0.7em;
+  height: 0.7em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.how:hover .how-arrow {
+  transform: translate(0.12em, -0.12em);
+}
+
 .block {
   margin-top: clamp(2.5rem, 6vw, 4rem);
 }
@@ -394,6 +429,41 @@ main {
 
 .prose h2 {
   max-width: var(--measure);
+}
+
+/* A linked section lands below the viewport edge instead of flush against it. */
+.prose :is(h2, h3) {
+  scroll-margin-top: 2.5rem;
+}
+
+/* The anchor a section heading is linked by. The id comes from Markdown, the
+   link is added in [...slug].astro; it stays out of the way until the heading
+   is hovered, and is permanent where there is no hover to reveal it. */
+.prose .anchor {
+  margin-left: 0.4em;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.prose :is(h2, h3):hover .anchor,
+.prose .anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose .anchor:hover {
+  color: var(--accent);
+}
+
+@media (hover: none) {
+  .prose .anchor {
+    opacity: 1;
+  }
 }
 
 .prose strong {
