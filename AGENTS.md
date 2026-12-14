@@ -20,7 +20,7 @@ Prose is the product; almost no JavaScript ships to the browser.
   with `MissingSharp` and no image is ever optimized.
 - Deployment: Cloudflare Pages, project `personal-website`, Git-integrated with
   `MRiabov/personal-website`. A push to `main` builds and deploys to
-  https://maxriabov.com; other branches and pull requests get preview URLs.
+  <https://maxriabov.com>; other branches and pull requests get preview URLs.
   There is no CI file: the whole pipeline is the Pages Git integration, so the
   build settings (framework Astro, `pnpm run build`, output `dist`, root `/`)
   live in the dashboard and cannot be changed from the repo.

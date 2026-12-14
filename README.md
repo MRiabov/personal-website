@@ -48,12 +48,16 @@ screenshots of the actual work.
 
 ## Development
 
-    pnpm install
-    pnpm dev
+```text
+pnpm install
+pnpm dev
+```
 
 ## Build
 
-    pnpm build
+```text
+pnpm build
+```
 
 Output is static in `dist/`.
 

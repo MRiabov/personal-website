@@ -32,9 +32,8 @@ Performance:
     - Reduce the quantity of requests and process in a single, or a list of similar, atomic queries, in order to reduce the network costs between the database and workers and make durability management simpler.
   - Make numpy vectorized computation instead of iterating over thousands of tensors in a `for` loop.
 
-Result: 
+Result:
 The forecast completes in 40 minutes instead of 36 hours. If a intermediate forecasting process fails, the system is not re-starting from the start of the forecast, but reuses partially processed steps. Along the way, I also increased forecasting from 45% to 55% correctness by supplying better features to the model.
-
 
 {/*
 <Figure
