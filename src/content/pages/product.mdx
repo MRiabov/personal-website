@@ -11,6 +11,7 @@ coverAlt: Wireframe of an interface with one block selected.
 
 import Figure from '../../components/Figure.astro';
 import FigurePair from '../../components/FigurePair.astro';
+import LinkWithArrow from '../../components/LinkWithArrow.astro';
 import auditDashboard from '../../assets/images/product/audit-dashboard.png';
 import auditOverview from '../../assets/images/product/audit-overview.png';
 import auditDetails from '../../assets/images/product/audit-details.png';
@@ -44,11 +45,11 @@ Solution:
 Rework frontend of the application to grow from 6 to 18 screens, in particular:
 {/* note: I would probably write this as a set of navigatable to demo.runaudit.ai screenshots. */}
 
-- A navigation panel being able to hold 11 workflow items, with only minimal nesting,
-- A panel overseeing document review progress,
-- A panel for cloud inspection,
-- A panel for transcription of voice interviews,
-- A panel for managing privileges of a given user.
+- A navigation panel being able to hold 11 workflow items, with only minimal nesting. <LinkWithArrow href="https://demo.runaudit.ai/audit-details/audit-atlas-financial/overview" text="Open the demo" />
+- A panel overseeing document review progress. <LinkWithArrow href="https://demo.runaudit.ai/audit-details/audit-atlas-financial/evidences" text="Open the demo" />
+- A panel for cloud inspection. <LinkWithArrow href="https://demo.runaudit.ai/fieldwork/audit-atlas-financial/cloud" text="Open the demo" />
+- A panel for transcription of voice interviews. <LinkWithArrow href="https://demo.runaudit.ai/fieldwork/audit-atlas-financial/voice" text="Open the demo" />
+- A panel for managing privileges of a given user. <LinkWithArrow href="https://demo.runaudit.ai/administration/people" text="Open the demo" />
 
 In addition, the UI was redesigned to be more pleasant, in particular having better accent color, more round and in general, more consistent.
 

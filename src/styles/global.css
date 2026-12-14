@@ -292,10 +292,10 @@ main {
   border-color: var(--accent-soft);
 }
 
-/* "Here's how" — the pointer that ends a claim in the intro list. Set in the
-   surrounding prose's own type at the same size, in the accent, so it reads as
-   the last words of the sentence rather than a label bolted onto it. */
-.how {
+/* The arrow link that ends a claim in the intro list. Set in the surrounding
+   prose's own type at the same size, in the accent, so it reads as the last
+   words of the sentence rather than a label bolted onto it. */
+.arrow-link {
   display: inline-flex;
   align-items: baseline;
   gap: 0.3em;
@@ -307,12 +307,12 @@ main {
   text-underline-offset: 0.18em;
 }
 
-.how:hover {
+.arrow-link:hover {
   color: var(--accent-soft);
   text-decoration-color: currentColor;
 }
 
-.how-arrow {
+.arrow-link-arrow {
   width: 0.7em;
   height: 0.7em;
   fill: none;
@@ -323,7 +323,7 @@ main {
   transition: transform 0.2s ease;
 }
 
-.how:hover .how-arrow {
+.arrow-link:hover .arrow-link-arrow {
   transform: translate(0.12em, -0.12em);
 }
 

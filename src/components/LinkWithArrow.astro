@@ -1,0 +1,24 @@
+---
+// A link that ends a sentence with an arrow. Set in the surrounding prose's own
+// type at the same size, so it reads as the last words of the line rather than a
+// label bolted onto it. The text belongs to the call site: "Here's how" on the
+// homepage's claims, "Open the demo" where the evidence is off-site.
+interface Props {
+  href: string;
+  text: string;
+}
+
+const { href, text } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+
+<a
+  class="arrow-link"
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  {text}<svg class="arrow-link-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+    <path d="M3.4 8.6 8.6 3.4M4.6 3.4h4v4"></path>
+  </svg>
+</a>
